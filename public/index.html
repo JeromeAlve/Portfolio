@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Jerome Alve</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --cream: #F5F0E8;
+    --sand: #E8DDD0;
+    --terracotta: #C4714A;
+    --terra-light: #D4917A;
+    --terra-dark: #8B4A2F;
+    --charcoal: #1C1C1C;
+    --mid: #6B5C52;
+    --light-mid: #A89488;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--charcoal);
+    font-family: 'Cormorant Garamond', serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    position: fixed;
+    width: 8px; height: 8px;
+    background: var(--terracotta);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s, width 0.3s, height 0.3s, background 0.3s;
+  }
+  .cursor-ring {
+    position: fixed;
+    width: 36px; height: 36px;
+    border: 1px solid var(--terracotta);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: transform 0.12s ease-out, width 0.3s, height 0.3s, opacity 0.3s;
+    opacity: 0.6;
+  }
+
+  /* Nav */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.4rem 3rem;
+    mix-blend-mode: multiply;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--charcoal);
+    text-decoration: none;
+  }
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--charcoal);
+    text-decoration: none;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+  }
+  .nav-links a:hover { opacity: 1; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 6rem 3rem 4rem 3rem;
+    position: relative;
+    z-index: 2;
+  }
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(4rem, 8vw, 7.5rem);
+    font-weight: 900;
+    line-height: 0.92;
+    color: var(--charcoal);
+    opacity: 0;
+    animation: fadeUp 0.9s 0.35s forwards;
+  }
+  .hero-name em {
+    font-style: italic;
+    color: var(--terracotta);
+  }
+  .hero-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--mid);
+    margin-top: 1.5rem;
+    line-height: 1.6;
+    max-width: 380px;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.5s forwards;
+  }
+  .hero-cta {
+    margin-top: 2.5rem;
+    display: flex;
+    gap: 1.2rem;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.65s forwards;
+  }
+  .btn-primary {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    background: var(--terracotta);
+    color: var(--cream);
+    padding: 0.85rem 2rem;
+    border: none;
+    text-decoration: none;
+    transition: background 0.3s, transform 0.2s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--terra-dark); transform: translateY(-2px); }
+  .btn-ghost {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    background: transparent;
+    color: var(--charcoal);
+    padding: 0.85rem 2rem;
+    border: 1px solid var(--charcoal);
+    text-decoration: none;
+    transition: background 0.3s, color 0.3s, transform 0.2s;
+    display: inline-block;
+  }
+  .btn-ghost:hover { background: var(--charcoal); color: var(--cream); transform: translateY(-2px); }
+
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-image-placeholder {
+    width: 100%; height: 100%;
+    background: linear-gradient(145deg, var(--sand) 0%, var(--terra-light) 60%, var(--terra-dark) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    opacity: 0;
+    animation: fadeIn 1.2s 0.4s forwards;
+  }
+  .hero-image-placeholder::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E");
+    opacity: 0.4;
+  }
+  .hero-image-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-style: italic;
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 0.1em;
+    z-index: 1;
+  }
+  .hero-number {
+    position: absolute;
+    bottom: 2rem;
+    left: 3rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    color: var(--light-mid);
+    opacity: 0;
+    animation: fadeUp 0.8s 0.9s forwards;
+  }
+
+  /* ── MARQUEE ── */
+  .marquee-wrap {
+    background: var(--charcoal);
+    padding: 1rem 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .marquee-track {
+    display: inline-flex;
+    animation: marquee 22s linear infinite;
+  }
+  .marquee-track span {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--sand);
+    padding: 0 2.5rem;
+    opacity: 0.7;
+  }
+  .marquee-track span.accent {
+    color: var(--terracotta);
+    opacity: 1;
+    font-style: normal;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+  }
+
+  /* ── ABOUT ── */
+  .about {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    min-height: 80vh;
+    gap: 0;
+  }
+  .about-left {
+    background: var(--sand);
+    padding: 6rem 4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+  }
+  .about-left::after {
+    content: '"';
+    font-family: 'Playfair Display', serif;
+    font-size: 18rem;
+    color: var(--terracotta);
+    opacity: 0.08;
+    position: absolute;
+    top: -2rem;
+    left: 2rem;
+    line-height: 1;
+    pointer-events: none;
+  }
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 1.5rem;
+  }
+  .about-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 4vw, 3.8rem);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--charcoal);
+    margin-bottom: 2rem;
+  }
+  .about-heading em { font-style: italic; color: var(--terracotta); }
+  .about-body {
+    font-size: 1.15rem;
+    line-height: 1.85;
+    color: var(--mid);
+    font-weight: 300;
+    max-width: 420px;
+  }
+  .about-body p + p { margin-top: 1.2rem; }
+  .about-right {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 3px;
+  }
+  .photo-cell {
+    overflow: hidden;
+    position: relative;
+    background: var(--sand);
+    min-height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .photo-cell:first-child {
+    grid-row: span 2;
+    background: linear-gradient(160deg, var(--terra-light), var(--terracotta));
+  }
+  .photo-cell:nth-child(2) { background: linear-gradient(140deg, var(--sand), #d4b99a); }
+  .photo-cell:nth-child(3) { background: linear-gradient(140deg, #c9bfb4, var(--light-mid)); }
+  .photo-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.55rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.7);
+    position: absolute;
+    bottom: 1rem;
+    left: 1rem;
+  }
+  .photo-cell .photo-icon {
+    font-size: 2.5rem;
+    opacity: 0.25;
+  }
+
+  /* ── RESUME ── */
+  .resume-section {
+    padding: 8rem 3rem;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  .resume-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 4rem;
+    border-bottom: 1px solid var(--sand);
+    padding-bottom: 2rem;
+  }
+  .resume-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 900;
+    color: var(--charcoal);
+    line-height: 1;
+  }
+  .resume-title em { font-style: italic; color: var(--terracotta); }
+  .resume-download {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    text-decoration: none;
+    border-bottom: 1px solid var(--terracotta);
+    padding-bottom: 2px;
+    transition: opacity 0.2s;
+  }
+  .resume-download:hover { opacity: 0.6; }
+
+  .resume-block { margin-bottom: 3.5rem; }
+  .resume-block-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 1.5rem;
+  }
+  .job-entry {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 1rem;
+    padding: 1.5rem 0;
+    border-top: 1px solid var(--sand);
+  }
+  .job-entry:last-child { border-bottom: 1px solid var(--sand); }
+  .job-company {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--charcoal);
+  }
+  .job-role {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    font-style: italic;
+    color: var(--mid);
+    margin-top: 0.2rem;
+  }
+  .job-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    color: var(--light-mid);
+    text-align: right;
+    padding-top: 0.25rem;
+    white-space: nowrap;
+  }
+  .job-bullets {
+    grid-column: 1 / -1;
+    list-style: none;
+    margin-top: 0.75rem;
+  }
+  .job-bullets li {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--mid);
+    padding-left: 1rem;
+    position: relative;
+    margin-bottom: 0.4rem;
+  }
+  .job-bullets li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--terracotta);
+    font-size: 0.7rem;
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  .skill-card {
+    padding: 1.5rem;
+    background: var(--sand);
+    border-left: 2px solid var(--terracotta);
+  }
+  .skill-card-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 0.75rem;
+  }
+  .skill-card-items {
+    font-size: 0.9rem;
+    color: var(--mid);
+    line-height: 1.7;
+  }
+
+  /* ── PHOTOS ── */
+  .photos-section {
+    background: var(--charcoal);
+    padding: 7rem 3rem;
+  }
+  .photos-header {
+    display: flex;
+    align-items: baseline;
+    gap: 2rem;
+    margin-bottom: 3rem;
+  }
+  .photos-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 4vw, 3.5rem);
+    font-weight: 900;
+    font-style: italic;
+    color: var(--cream);
+  }
+  .photos-subtitle {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+  }
+  .photos-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: 280px 280px;
+    gap: 4px;
+  }
+  .photo-tile {
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.4s;
+  }
+  .photo-tile:hover { transform: scale(1.01); }
+  .photo-tile:first-child { grid-row: span 2; }
+  .photo-tile-1 { background: linear-gradient(145deg, #b8956a, #7a5c3a); }
+  .photo-tile-2 { background: linear-gradient(145deg, #8eaab5, #4a7284); }
+  .photo-tile-3 { background: linear-gradient(145deg, #c4714a, #8B4A2F); }
+  .photo-tile-4 { background: linear-gradient(145deg, #9eb89a, #5a7856); }
+  .photo-tile-5 { background: linear-gradient(145deg, #c9a882, #96724e); }
+  .photo-tile-caption {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    padding: 2rem 1.5rem 1.2rem;
+    background: linear-gradient(transparent, rgba(0,0,0,0.5));
+    font-family: 'DM Mono', monospace;
+    font-size: 0.55rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.8);
+  }
+  .photo-tile-icon {
+    font-size: 3rem;
+    opacity: 0.15;
+    color: white;
+  }
+
+  /* ── CONTACT ── */
+  .contact-section {
+    padding: 8rem 3rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .contact-left .section-label { margin-bottom: 1.5rem; }
+  .contact-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 4vw, 4rem);
+    font-weight: 900;
+    line-height: 1.05;
+    color: var(--charcoal);
+    margin-bottom: 2rem;
+  }
+  .contact-title em { font-style: italic; color: var(--terracotta); }
+  .contact-body {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: var(--mid);
+    font-weight: 300;
+    margin-bottom: 2.5rem;
+  }
+  .contact-links { display: flex; flex-direction: column; gap: 0.8rem; }
+  .contact-link {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    color: var(--charcoal);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    transition: color 0.2s;
+  }
+  .contact-link:hover { color: var(--terracotta); }
+  .contact-link::before {
+    content: '→';
+    color: var(--terracotta);
+    font-size: 0.8rem;
+  }
+  .contact-right {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1.5rem;
+  }
+  .contact-form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .contact-form-field label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--mid);
+  }
+  .contact-form-field input,
+  .contact-form-field textarea {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--sand);
+    padding: 0.6rem 0;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    color: var(--charcoal);
+    outline: none;
+    transition: border-color 0.3s;
+    resize: none;
+  }
+  .contact-form-field input:focus,
+  .contact-form-field textarea:focus {
+    border-color: var(--terracotta);
+  }
+  .contact-form-field textarea { min-height: 100px; }
+  .form-submit {
+    align-self: flex-start;
+    margin-top: 0.5rem;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--charcoal);
+    padding: 2.5rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-style: italic;
+    color: var(--sand);
+    opacity: 0.7;
+  }
+  .footer-copy {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.55rem;
+    letter-spacing: 0.2em;
+    color: var(--light-mid);
+    opacity: 0.5;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">J · A</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#resume">Resume</a></li>
+    <li><a href="#photos">Photos</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Software Engineer · Vancouver, BC</p>
+    <h1 class="hero-name">Jerome<br><em>Alve</em></h1>
+    <p class="hero-sub">Full-stack engineer. World traveller.<br>Lover of mountains, food, and good design.</p>
+    <div class="hero-cta">
+      <a href="#resume" class="btn-primary">View Resume</a>
+      <a href="#contact" class="btn-ghost">Say Hello</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-image-placeholder">
+      <span class="hero-image-text">your photo here</span>
+    </div>
+  </div>
+  <p class="hero-number">001 — PORTFOLIO</p>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span>Full-Stack Engineering</span><span class="accent">✦</span>
+    <span>React · Node.js · Java</span><span class="accent">✦</span>
+    <span>GenAI & Machine Learning</span><span class="accent">✦</span>
+    <span>University of Waterloo</span><span class="accent">✦</span>
+    <span>Photography</span><span class="accent">✦</span>
+    <span>Culinary Arts</span><span class="accent">✦</span>
+    <span>Fashion</span><span class="accent">✦</span>
+    <span>Travel</span><span class="accent">✦</span>
+    <span>Full-Stack Engineering</span><span class="accent">✦</span>
+    <span>React · Node.js · Java</span><span class="accent">✦</span>
+    <span>GenAI & Machine Learning</span><span class="accent">✦</span>
+    <span>University of Waterloo</span><span class="accent">✦</span>
+    <span>Photography</span><span class="accent">✦</span>
+    <span>Culinary Arts</span><span class="accent">✦</span>
+    <span>Fashion</span><span class="accent">✦</span>
+    <span>Travel</span><span class="accent">✦</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-left reveal">
+    <p class="section-label">002 — About</p>
+    <h2 class="about-heading">Engineer<br>by trade,<br><em>artist</em> at heart.</h2>
+    <div class="about-body">
+      <p>I'm Jerome — a software engineer based in Vancouver with a love for building things that matter. I spent four years at Workday crafting full-stack products used by millions, from performance tools to GenAI-powered features.</p>
+      <p>In 2025, I took a deliberate year off to travel, ski, eat extraordinarily well, and see the world. I came back sharper, more intentional, and ready for the next chapter.</p>
+      <p>Outside of code, I'm behind a camera, on a mountain, in a kitchen, or chasing the next great adventure.</p>
+    </div>
+  </div>
+  <div class="about-right">
+    <div class="photo-cell">
+      <span class="photo-icon">🏔️</span>
+      <span class="photo-label">Adventure</span>
+    </div>
+    <div class="photo-cell">
+      <span class="photo-icon">📷</span>
+      <span class="photo-label">Photography</span>
+    </div>
+    <div class="photo-cell">
+      <span class="photo-icon">🍜</span>
+      <span class="photo-label">Culinary</span>
+    </div>
+  </div>
+</section>
+
+<!-- RESUME -->
+<section class="resume-section" id="resume">
+  <div class="resume-header reveal">
+    <h2 class="resume-title">Curriculum<br><em>Vitae</em></h2>
+    <a href="Jerome_Alve_Master.pdf" class="resume-download" download>Download PDF →</a>
+  </div>
+
+  <div class="resume-block reveal">
+    <p class="resume-block-label">003 — Experience</p>
+
+    <div class="job-entry">
+      <div>
+        <div class="job-company">Workday Inc.</div>
+        <div class="job-role">Software Engineer — Talent Optimization</div>
+      </div>
+      <div class="job-date">Jul 2021 — May 2025<br>Vancouver, BC</div>
+      <ul class="job-bullets">
+        <li>Built full-stack features for core HCM products: Feedback, Performance Reviews, Succession Plans, and Manager Insights Hub using Xpresso + React.</li>
+        <li>Led integration epic for Manager Insights Hub, expanding its scalability and enabling cross-team feature contributions.</li>
+        <li>Shipped GenAI-powered Talent Highlights — enabling managers to generate personalized employee growth summaries via ML-backed insights.</li>
+        <li>Collaborated with ML, platform, and security teams on data attribution, eligibility logic, and access controls for AI features.</li>
+        <li>Participated in STRIDE threat modelling for AI features, mitigating prompt injection, data leakage, and privilege escalation risks.</li>
+      </ul>
+    </div>
+
+    <div class="job-entry">
+      <div>
+        <div class="job-company">Scotiabank FactoryU</div>
+        <div class="job-role">Innovation Engineer</div>
+      </div>
+      <div class="job-date">Sep — Dec 2020<br>Waterloo, ON</div>
+      <ul class="job-bullets">
+        <li>Built front-end interfaces for Scotiabank's Auto Loan application in React.</li>
+        <li>Implemented server-side rendering with Webpack + Express, improving SEO and load performance.</li>
+        <li>Designed proof-of-concept for JWT + AES encrypted secure communication.</li>
+      </ul>
+    </div>
+
+    <div class="job-entry">
+      <div>
+        <div class="job-company">CAPCO</div>
+        <div class="job-role">Java Developer</div>
+      </div>
+      <div class="job-date">Jan — Apr 2020<br>Toronto, ON</div>
+      <ul class="job-bullets">
+        <li>Optimized Maven build times by isolating third-party APIs into a separate repository.</li>
+        <li>Upgraded HTTP REST clients to Feign, improving fault tolerance and fallback resilience.</li>
+        <li>Developed components using TDD in an Agile environment.</li>
+      </ul>
+    </div>
+
+    <div class="job-entry">
+      <div>
+        <div class="job-company">ADP</div>
+        <div class="job-role">Software Engineer</div>
+      </div>
+      <div class="job-date">Jan — Apr 2019<br>Toronto, ON</div>
+      <ul class="job-bullets">
+        <li>Enhanced WFN logging console performance with asynchronous React code.</li>
+        <li>Built front-end components in React and RESTful web services in Java with Spring MVC.</li>
+      </ul>
+    </div>
+
+    <div class="job-entry">
+      <div>
+        <div class="job-company">Fast Access Blockchain</div>
+        <div class="job-role">Front-End Developer</div>
+      </div>
+      <div class="job-date">May — Aug 2018<br>Toronto, ON</div>
+      <ul class="job-bullets">
+        <li>Built a real-time blockchain health monitoring website with live charts and analytics.</li>
+        <li>Created a REST API client for blockchain analysis using AngularJS, Node.js, and Chart.js.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="resume-block reveal">
+    <p class="resume-block-label">004 — Skills</p>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-card-label">Languages</div>
+        <div class="skill-card-items">C, C++, C#, Java, JavaScript, Python, Rust</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-label">Web & Cloud</div>
+        <div class="skill-card-items">React, Angular, Node.js, Express, TypeScript, HTML5, CSS, AWS</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-label">Tools</div>
+        <div class="skill-card-items">Git, Spring, Maven, IntelliJ, SQL Server, Visual Studio</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="resume-block reveal">
+    <p class="resume-block-label">005 — Education</p>
+    <div class="job-entry">
+      <div>
+        <div class="job-company">University of Waterloo</div>
+        <div class="job-role">Bachelor of Software Engineering</div>
+      </div>
+      <div class="job-date">2015 — 2021<br>Waterloo, ON</div>
+    </div>
+  </div>
+</section>
+
+<!-- PHOTOS -->
+<section class="photos-section" id="photos">
+  <div class="photos-header reveal">
+    <h2 class="photos-title">Life Outside<br>the IDE</h2>
+    <p class="photos-subtitle">006 — Gallery</p>
+  </div>
+  <div class="photos-grid reveal">
+    <div class="photo-tile photo-tile-1">
+      <span class="photo-tile-icon">🌍</span>
+      <div class="photo-tile-caption">Travel — The World</div>
+    </div>
+    <div class="photo-tile photo-tile-2">
+      <span class="photo-tile-icon">⛷️</span>
+      <div class="photo-tile-caption">Skiing</div>
+    </div>
+    <div class="photo-tile photo-tile-3">
+      <span class="photo-tile-icon">📷</span>
+      <div class="photo-tile-caption">Photography</div>
+    </div>
+    <div class="photo-tile photo-tile-4">
+      <span class="photo-tile-icon">🍽️</span>
+      <div class="photo-tile-caption">Culinary Arts</div>
+    </div>
+    <div class="photo-tile photo-tile-5">
+      <span class="photo-tile-icon">✨</span>
+      <div class="photo-tile-caption">Fashion & Style</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="contact-left reveal">
+    <p class="section-label">007 — Contact</p>
+    <h2 class="contact-title">Let's<br><em>Connect</em></h2>
+    <p class="contact-body">Open to senior engineering roles, interesting teams, and good conversations. Based in Vancouver — open to remote or relocation.</p>
+    <div class="contact-links">
+      <a href="mailto:jalve1997@live.com" class="contact-link">jalve1997@live.com</a>
+      <a href="tel:6472696100" class="contact-link">647-269-6100</a>
+      <a href="https://github.com/jeromealve" class="contact-link" target="_blank">github.com/jeromealve</a>
+      <a href="https://jeromealve.com" class="contact-link" target="_blank">jeromealve.com</a>
+    </div>
+  </div>
+  <div class="contact-right reveal">
+    <div class="contact-form-field">
+      <label>Your Name</label>
+      <input type="text" placeholder="Name" />
+    </div>
+    <div class="contact-form-field">
+      <label>Your Email</label>
+      <input type="email" placeholder="email@example.com" />
+    </div>
+    <div class="contact-form-field">
+      <label>Message</label>
+      <textarea placeholder="Tell me about the opportunity..."></textarea>
+    </div>
+    <div class="form-submit">
+      <a href="mailto:jalve1997@live.com" class="btn-primary">Send Message</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-name">Jerome Alve</span>
+  <span class="footer-copy">© 2026 · Vancouver, BC · jeromealve.com</span>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cursor.style.left = mx + 'px'; cursor.style.top = my + 'px'; });
+  function animRing() { rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12; ring.style.left = rx + 'px'; ring.style.top = ry + 'px'; requestAnimationFrame(animRing); }
+  animRing();
+  document.querySelectorAll('a, button').forEach(el => {
+    el.addEventListener('mouseenter', () => { cursor.style.width = '14px'; cursor.style.height = '14px'; ring.style.width = '50px'; ring.style.height = '50px'; });
+    el.addEventListener('mouseleave', () => { cursor.style.width = '8px'; cursor.style.height = '8px'; ring.style.width = '36px'; ring.style.height = '36px'; });
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
