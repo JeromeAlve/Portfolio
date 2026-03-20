@@ -316,10 +316,10 @@
   }
   .photo-cell:first-child {
     grid-row: span 2;
-    background: linear-gradient(160deg, var(--terra-light), var(--terracotta));
+    background: url('photos/Portfolio5.jpg') center/cover;
   }
-  .photo-cell:nth-child(2) { background: linear-gradient(140deg, var(--sand), #d4b99a); }
-  .photo-cell:nth-child(3) { background: linear-gradient(140deg, #c9bfb4, var(--light-mid)); }
+  .photo-cell:nth-child(2) { background: url('photos/Portfolio8.jpeg') center/cover; }
+  .photo-cell:nth-child(3) { background: url('photos/Portfolio1.jpg') center/cover; }
   .photo-label {
     font-family: 'DM Mono', monospace;
     font-size: 0.55rem;
@@ -495,11 +495,11 @@
   }
   .photo-tile:hover { transform: scale(1.01); }
   .photo-tile:first-child { grid-row: span 2; }
-  .photo-tile-1 { background: linear-gradient(145deg, #b8956a, #7a5c3a); }
-  .photo-tile-2 { background: linear-gradient(145deg, #8eaab5, #4a7284); }
-  .photo-tile-3 { background: linear-gradient(145deg, #c4714a, #8B4A2F); }
-  .photo-tile-4 { background: linear-gradient(145deg, #9eb89a, #5a7856); }
-  .photo-tile-5 { background: linear-gradient(145deg, #c9a882, #96724e); }
+  .photo-tile-1 { background: url('photos/Portfolio4.jpg') center/cover; }
+  .photo-tile-2 { background: url('photos/Portfolio2.jpg') center/cover; }
+  .photo-tile-3 { background: url('photos/Portfolio6.jpg') center/cover; }
+  .photo-tile-4 { background: url('photos/Kyoto152.jpeg') center/cover; }
+  .photo-tile-5 { background: url('photos/20250518_195224.jpg') center/cover; }
   .photo-tile-caption {
     position: absolute;
     bottom: 0; left: 0; right: 0;
@@ -648,6 +648,77 @@
     opacity: 1;
     transform: translateY(0);
   }
+
+  /* ── MOBILE ── */
+  @media (max-width: 768px) {
+    /* Hide custom cursor on touch devices */
+    .cursor, .cursor-ring { display: none; }
+    body { cursor: auto; }
+
+    /* Nav */
+    nav { padding: 1.2rem 1.5rem; }
+    .nav-links { gap: 1.2rem; }
+    .nav-links a { font-size: 0.6rem; letter-spacing: 0.12em; }
+
+    /* Hero: stack vertically, photo on top */
+    .hero {
+      grid-template-columns: 1fr;
+      grid-template-rows: 45vw auto;
+      min-height: auto;
+    }
+    .hero-right { grid-row: 1; min-height: 45vw; }
+    .hero-left {
+      grid-row: 2;
+      padding: 3rem 1.5rem 4rem;
+    }
+    .hero-number { left: 1.5rem; }
+    .hero-cta { flex-wrap: wrap; }
+
+    /* About: stack vertically */
+    .about { grid-template-columns: 1fr; }
+    .about-left { padding: 4rem 1.5rem; }
+    .about-right {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto;
+      min-height: 280px;
+    }
+    .photo-cell:first-child { grid-row: span 1; }
+
+    /* Resume */
+    .resume-section { padding: 5rem 1.5rem; }
+    .resume-header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+    .job-entry { grid-template-columns: 1fr; }
+    .job-date { text-align: left; }
+    .skills-grid { grid-template-columns: 1fr; }
+
+    /* Photos grid */
+    .photos-section { padding: 5rem 1.5rem; }
+    .photos-header { flex-direction: column; gap: 0.5rem; }
+    .photos-grid {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 160px 160px 160px;
+    }
+    .photo-tile:first-child { grid-row: span 1; grid-column: span 2; }
+
+    /* Contact */
+    .contact-section {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+      padding: 5rem 1.5rem;
+    }
+
+    /* Footer */
+    footer {
+      flex-direction: column;
+      gap: 0.75rem;
+      padding: 2rem 1.5rem;
+      text-align: center;
+    }
+  }
 </style>
 </head>
 <body>
@@ -678,9 +749,7 @@
     </div>
   </div>
   <div class="hero-right">
-    <div class="hero-image-placeholder">
-      <span class="hero-image-text">your photo here</span>
-    </div>
+    <img src="photos/Portfolio0.jpg" alt="Jerome Alve" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;">
   </div>
   <p class="hero-number">001 — PORTFOLIO</p>
 </section>
@@ -711,7 +780,7 @@
 <section class="about" id="about">
   <div class="about-left reveal">
     <p class="section-label">002 — About</p>
-    <h2 class="about-heading">Engineer<br>by trade,<br><em>artist</em> at heart.</h2>
+    <h2 class="about-heading">I build things.<br>I travel the world.<br><em>I eat well.</em></h2>
     <div class="about-body">
       <p>I'm Jerome — a software engineer based in Vancouver with a love for building things that matter. I spent four years at Workday crafting full-stack products used by millions, from performance tools to GenAI-powered features.</p>
       <p>In 2025, I took a deliberate year off to travel, ski, eat extraordinarily well, and see the world. I came back sharper, more intentional, and ready for the next chapter.</p>
@@ -720,15 +789,12 @@
   </div>
   <div class="about-right">
     <div class="photo-cell">
-      <span class="photo-icon">🏔️</span>
       <span class="photo-label">Adventure</span>
     </div>
     <div class="photo-cell">
-      <span class="photo-icon">📷</span>
       <span class="photo-label">Photography</span>
     </div>
     <div class="photo-cell">
-      <span class="photo-icon">🍜</span>
       <span class="photo-label">Culinary</span>
     </div>
   </div>
@@ -848,24 +914,19 @@
   </div>
   <div class="photos-grid reveal">
     <div class="photo-tile photo-tile-1">
-      <span class="photo-tile-icon">🌍</span>
-      <div class="photo-tile-caption">Travel — The World</div>
+      <div class="photo-tile-caption">Travel</div>
     </div>
     <div class="photo-tile photo-tile-2">
-      <span class="photo-tile-icon">⛷️</span>
       <div class="photo-tile-caption">Skiing</div>
     </div>
     <div class="photo-tile photo-tile-3">
-      <span class="photo-tile-icon">📷</span>
       <div class="photo-tile-caption">Photography</div>
     </div>
     <div class="photo-tile photo-tile-4">
-      <span class="photo-tile-icon">🍽️</span>
       <div class="photo-tile-caption">Culinary Arts</div>
     </div>
     <div class="photo-tile photo-tile-5">
-      <span class="photo-tile-icon">✨</span>
-      <div class="photo-tile-caption">Fashion & Style</div>
+      <div class="photo-tile-caption">Pop Culture</div>
     </div>
   </div>
 </section>
